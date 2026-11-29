@@ -167,7 +167,7 @@ nav.tabs button small{font-family:var(--body);font-size:13px;margin-left:5px;col
 /* owner dashboard */
 .owner{display:none}
 body.is-owner .owner{display:block}
-body.is-owner #hero,body.is-owner #track,body.is-owner .step{display:none!important}
+body.is-owner #hero,body.is-owner #offer,body.is-owner #track,body.is-owner .step{display:none!important}
 .owner-link{font-size:12.5px;color:#56616b!important;font-weight:500!important}
 body.is-owner .owner-link{display:none}
 #oTabs{padding:0;margin-top:6px;gap:18px}
@@ -225,6 +225,8 @@ body.is-owner .owner-link{display:none}
 .savebar span{font-size:13.5px;color:var(--muted);flex:1}
 .savebar span.dirty{color:var(--warn)}
 .sugg{font-size:13px;color:var(--muted);margin:-2px 0 8px}
+.offer{margin-top:16px;padding:12px 14px 12px 16px;font-size:15.5px;color:var(--text);background:linear-gradient(100deg,rgba(14,181,211,.16),rgba(42,107,220,.10));border-left:3px solid var(--cyan);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.offer b{font-family:var(--sans);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
 footer a{color:var(--cyan);text-decoration:none;font-weight:600}
 </style>
@@ -237,7 +239,7 @@ footer a{color:var(--cyan);text-decoration:none;font-weight:600}
       <img src="data:image/png;base64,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" alt="RV logo">
       <div><b>JNM</b><span id="hdrSub">Photo Quote</span></div>
     </div>
-    <div class="big-num" id="hdrNum">10% off</div>
+    <div class="big-num" id="hdrNum" hidden></div>
   </div>
 </header>
 
@@ -247,6 +249,8 @@ footer a{color:var(--cyan);text-decoration:none;font-weight:600}
     <h1>Snap a photo.<br><em>Get your price.</em></h1>
     <p>Takes about a minute. Windows, doors and driveways are priced on the spot. Bathrooms and kitchens get a price from our team within 24–48 hours.</p>
   </div>
+
+  <div class="offer" id="offer">Claim <b id="offerPct">10% off</b> when you submit your free quote request right now.</div>
 
   <div class="track" id="track">
     <div data-i="0">Start</div><div data-i="1">Photos</div><div data-i="2">Details</div><div data-i="3">Address</div><div data-i="4">Price</div>
@@ -383,7 +387,7 @@ footer a{color:var(--cyan);text-decoration:none;font-weight:600}
       <div><b id="tM">00</b><small>min</small></div>
       <div><b id="tS">00</b><small>sec</small></div>
     </div>
-    <a class="btn pulse" id="smsBtn" href="#">Text Joseph to claim</a>
+    <a class="btn pulse" id="smsBtn" href="#">Text JNM Renovation &amp; Construction to claim</a>
     <div class="fine">Opens your messages with everything filled in. Just hit send.<br>Code is tied to this quote and expires in 72 hours.</div>
   </div>
 </div>
@@ -402,21 +406,30 @@ const FORMSPREE_URL = "https://formspree.io/f/myewaqdn";               // e.g. h
    These are only the starting placeholders used until you save your own. */
 const DEFAULTS = {
   general:  {discount:10, claimHours:72, smsTo:"+18134542451"},
-  enabled:  {windows:true, doors:true, driveway:true, bathroom:true, kitchen:true},
-  windows:  {std:[950,1500], large:[1600,2800], twoStory:10, min:3500},
-  doors:    {entry:[3200,5500], french:[4500,7500], slider:[4000,7800], garage:[2600,4800], min:3000},
-  driveway: {pavers:[15,22], concrete:[9,13], stamped:[13,19], removal:[2.5,4], min:4000, sizes:{one:350, two:650, large:1000}},
-  bathroom: {instant:false, scope:{tubshower:[9000,14000], shower:[11000,16000], full:[15000,24000], refresh:[5000,9000]},
-             size:{half:70, guest:100, master:130}, layout:[3000,6000]},
-  kitchen:  {instant:false, scope:{cabcounter:[18000,28000], full:[28000,45000], counter:[4500,8000], refresh:[9000,15000]},
-             size:{small:80, medium:100, large:130}, layout:[5000,12000]}
+  enabled:  {windoors:true, driveway:true, gutters:true, bathroom:true, kitchen:true},
+  windoors: {std:[950,1500], large:[1600,2800], twoStory:10, single:[3200,5500], double:[4500,7500], panel:[1500,2600], min:3500},
+  driveway: {concrete:[9,14], pavers:[15,22], min:4000, sizes:{one:350, two:650, large:1000}},
+  gutters:  {lf:[9,14], downspout:[90,150], min:900, sizes:{small:120, medium:180, large:250}},
+  bathroom: {full:[15000,25000], walkin:[8000,13000], glass:[1200,2200], accessories:[300,700], layout:[3000,6000]},
+  kitchen:  {complete:[25000,45000], cabinets:[12000,25000], counters:[4000,8000], backsplash:[1500,3500],
+             islandNew:[4000,9000], islandRemodel:[2000,5000], layout:[5000,12000]}
 };
-const LABELS = {
-  windows:{std:{label:"Standard window",sub:"Up to about 4 ft wide"},large:{label:"Large / picture window",sub:"Over 4 ft wide"}},
-  doors:{entry:{label:"Front entry door",sub:"Single impact door"},french:{label:"French / double door",sub:"Pair of doors"},
-         slider:{label:"Sliding glass door",sub:"Per door, 2–3 panels"},garage:{label:"Garage door",sub:"Impact rated"}}
-};
-const DOOR_KEYS=["entry","french","slider","garage"];
+const LBL={concrete:"concrete",pavers:"pavers",full:"full gut & remodel",walkin:"tub to walk-in shower",glass:"shower glass door",
+  accessories:"bathroom accessories",complete:"complete kitchen remodel",cabinets:"cabinets",counters:"countertops",backsplash:"backsplash",
+  new:"add an island",remodel:"remodel existing island"};
+// Carries prices saved under the older layout (separate windows/doors, bath/kitchen scopes) into the new one.
+function migrate(o){
+  if(!o||typeof o!=="object")return {};
+  const n=JSON.parse(JSON.stringify(o)),w=o.windows||{},dr=o.doors||{};
+  if(!o.windoors&&(o.windows||o.doors)){
+    n.windoors={std:w.std,large:w.large,twoStory:w.twoStory,min:w.min,single:dr.entry,double:dr.french,
+      panel:Array.isArray(dr.slider)?dr.slider.map(v=>Math.round(v/2.5/50)*50):undefined};
+  }
+  if(o.enabled&&o.enabled.windoors===undefined)n.enabled={...o.enabled,windoors:o.enabled.windows!==false||o.enabled.doors!==false};
+  if(o.bathroom&&o.bathroom.scope)n.bathroom={full:o.bathroom.scope.full,walkin:o.bathroom.scope.tubshower,layout:o.bathroom.layout};
+  if(o.kitchen&&o.kitchen.scope)n.kitchen={complete:o.kitchen.scope.full,counters:o.kitchen.scope.counter,layout:o.kitchen.layout};
+  return n;
+}
 const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
 function deepMerge(base,over){
   const out={};
@@ -429,20 +442,20 @@ function deepMerge(base,over){
   return out;
 }
 const clone=o=>JSON.parse(JSON.stringify(o));
-let CFG=deepMerge(DEFAULTS,(()=>{try{return JSON.parse(localStorage.getItem("jnmpq_cfg"))}catch(e){return null}})()||{});
+let CFG=deepMerge(DEFAULTS,migrate((()=>{try{return JSON.parse(localStorage.getItem("jnmpq_cfg"))}catch(e){return null}})()));
 let CFG_SAVED_AT=null, JOSEPH_SMS, DISCOUNT_PCT, CLAIM_HOURS;
 
 const PROJECTS = [
-  {id:"windows",  name:"Impact windows",  lane:"instant", tip:"Get each window you want replaced, inside or outside."},
-  {id:"doors",    name:"Impact doors",    lane:"instant", tip:"Get each door you want replaced, straight on."},
-  {id:"driveway", name:"Driveway",        lane:"instant", tip:"Stand at the street and get the whole driveway in frame."},
-  {id:"bathroom", name:"Bathroom",        lane:"review",  tip:"Get the shower/tub, vanity and floor. One wide shot from the door helps."},
-  {id:"kitchen",  name:"Kitchen",         lane:"review",  tip:"Get each wall of cabinets, the counters and the floor."}
+  {id:"windoors", name:"Impact windows & doors", lane:"instant", tip:"Get each window and door you want replaced, inside or outside."},
+  {id:"driveway", name:"Driveway",  lane:"instant", tip:"Stand at the street and get the whole driveway in frame."},
+  {id:"gutters",  name:"Gutters",   lane:"instant", tip:"Get each side of the house so we can see the roof edge."},
+  {id:"bathroom", name:"Bathroom",  lane:"review",  tip:"Get the shower/tub, vanity and floor. One wide shot from the door helps."},
+  {id:"kitchen",  name:"Kitchen",   lane:"review",  tip:"Get each wall of cabinets, the counters, the island and the floor."}
 ];
 function applyCfg(c){
   CFG=c;JOSEPH_SMS=c.general.smsTo;DISCOUNT_PCT=+c.general.discount;CLAIM_HOURS=+c.general.claimHours;
-  PROJECTS.forEach(p=>{p.lane=(p.id==="bathroom"||p.id==="kitchen")&&!c[p.id].instant?"review":"instant"});
-  const PL={windows:"impact windows",doors:"impact doors",driveway:"driveways",bathroom:"bathrooms",kitchen:"kitchens"};
+  const op=document.getElementById("offerPct");if(op)op.textContent=DISCOUNT_PCT+"% off";
+  const PL={windoors:"impact windows and doors",driveway:"driveways",gutters:"gutters",bathroom:"bathrooms",kitchen:"kitchens"};
   const on=PROJECTS.filter(p=>c.enabled[p.id]),inst=on.filter(p=>p.lane==="instant").map(p=>PL[p.id]),rev=on.filter(p=>p.lane==="review").map(p=>PL[p.id]);
   const list=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0]||"";
   const hp=document.querySelector("#hero p");
@@ -533,61 +546,102 @@ function stepper(key,label,sub){
   return `<div class="stepper"><div class="t"><b>${label}</b><span>${sub||""}</span></div>
     <div class="ctl"><button type="button" data-dec="${key}" aria-label="Fewer">−</button><output id="o_${key}">${v}</output><button type="button" data-inc="${key}" aria-label="More">+</button></div></div>`;
 }
-function choice(key,label,options,cls=""){
-  return `<div class="field"><span class="l">${label}</span><div class="opts ${cls}">${options.map(([v,b,s])=>`
+function choice(key,label,options,cls="",hint=""){
+  return `<div class="field"><span class="l">${label}</span>${hint?`<span class="small muted" style="display:block;margin:-4px 0 8px">${hint}</span>`:""}<div class="opts ${cls}">${options.map(([v,b,s])=>`
     <button type="button" class="opt" data-k="${key}" data-v="${v}" aria-pressed="${S.d[key]===v}"><b>${b}</b>${s?`<span>${s}</span>`:""}</button>`).join("")}</div></div>`;
 }
-function notes(ph){return `<div class="field"><label class="l" for="dNotes">Anything else we should know? <span class="muted">(optional)</span></label><textarea class="in" id="dNotes" rows="3" placeholder="${ph}">${S.d.notes||""}</textarea></div>`}
+function multi(key,label,options,hint=""){
+  const sel=S.d[key]||[];
+  return `<div class="field"><span class="l">${label}</span>${hint?`<span class="small muted" style="display:block;margin:-4px 0 8px">${hint}</span>`:""}<div class="opts">${options.map(([v,b,s,wide])=>`
+    <button type="button" class="opt ${wide?"wide":""}" data-mk="${key}" data-v="${v}" aria-pressed="${sel.includes(v)}"><b>${b}</b>${s?`<span>${s}</span>`:""}</button>`).join("")}</div></div>`;
+}
+function numField(id,key,label,ph){
+  return `<div class="field" id="${id}Wrap" style="display:${S.d.size==='custom'?'block':'none'}"><label class="l" for="${id}">${label}</label><input class="in" id="${id}" data-num="${key}" inputmode="numeric" placeholder="${ph}" value="${S.d[key]||""}"></div>`;
+}
+function notes(ph,label){return `<div class="field"><label class="l" for="dNotes">${label||"Anything else we should know?"} <span class="muted">(optional)</span></label><textarea class="in" id="dNotes" rows="4" placeholder="${ph}">${esc(S.d.notes||"")}</textarea></div>`}
+const LAYOUT_Q=()=>choice("layout","Will the layout change?",[["no","No","Walls stay where they are"],["yes","Yes","Tearing down or adding walls"]]);
+
+function renderPanels(){
+  const box=$("#panels");if(!box)return;
+  const n=S.d.slider||0;S.d.panels=(S.d.panels||[]).slice(0,n);
+  box.innerHTML=Array.from({length:n},(_,i)=>`<div class="field" style="margin-top:10px"><span class="l">Sliding door ${n>1?i+1+" ":""}— how many glass panels?</span>
+    <div class="opts" style="grid-template-columns:repeat(4,1fr)">${[2,3,4,5].map(v=>`<button type="button" class="opt" style="min-height:52px" data-pk="${i}" data-v="${v}" aria-pressed="${S.d.panels[i]===v}"><b>${v===5?"5+":v}</b></button>`).join("")}</div></div>`).join("");
+  $$("[data-pk]").forEach(b=>b.onclick=()=>{S.d.panels[+b.dataset.pk]=+b.dataset.v;renderPanels()});
+}
 
 function renderDetails(){
-  const p=S.project, P=LABELS, Z=CFG.driveway.sizes;
+  const p=S.project, Z=CFG.driveway.sizes, G=CFG.gutters.sizes;
   let h="";
   $("#detTitle").textContent=proj().name+" details";
-  if(p==="windows"){
-    h=stepper("std",P.windows.std.label,P.windows.std.sub)+stepper("large",P.windows.large.label,P.windows.large.sub)
-     +`<div style="height:12px"></div>`+choice("stories","How many stories?",[["1","1 story"],["2","2+ stories"]]);
-  } else if(p==="doors"){
-    h=DOOR_KEYS.map(k=>stepper(k,P.doors[k].label,P.doors[k].sub)).join("");
+  if(p==="windoors"){
+    h=`<div class="sub-h" style="margin-top:0">Windows</div>`
+     +stepper("std","Standard window","Up to about 4 ft wide")+stepper("large","Large / picture window","Over 4 ft wide")
+     +`<div style="height:10px"></div>`+choice("stories","How many stories is the home?",[["1","1 story"],["2","2+ stories"]])
+     +`<div class="sub-h">Doors</div>`
+     +stepper("single","Single impact door","Front or side door")+stepper("double","Double impact door","French doors or a pair")
+     +stepper("slider","Sliding glass door","We'll ask the panels next")+`<div id="panels"></div>`;
   } else if(p==="driveway"){
-    h=choice("mat","Material",[["pavers","Pavers"],["concrete","Concrete"],["stamped","Stamped"]],"three")
-     +choice("size","About how big?",[["one","1 car",`~${Z.one.toLocaleString()} sq ft`],["two","2 cars",`~${Z.two.toLocaleString()} sq ft`],["large","Large",`~${Z.large.toLocaleString()} sq ft`],["custom","I know my size",""]])
-     +`<div class="field" id="sqftWrap" style="display:${S.d.size==='custom'?'block':'none'}"><label class="l" for="dSqft">Square feet</label><input class="in" id="dSqft" inputmode="numeric" placeholder="800" value="${S.d.sqft||""}"></div>`
-     +choice("removal","Remove the old driveway?",[["yes","Yes, tear it out"],["no","No, it's bare"]]);
+    h=choice("mat","Concrete or pavers?",[["concrete","Concrete"],["pavers","Pavers"]])
+     +choice("size","About how big is it?",[["one","1 car",`~${Z.one.toLocaleString()} sq ft`],["two","2 cars",`~${Z.two.toLocaleString()} sq ft`],["large","Large",`~${Z.large.toLocaleString()} sq ft`],["custom","I know the sq ft",""]],"","Approximate is fine.")
+     +numField("dSqft","sqft","Square feet","800");
+  } else if(p==="gutters"){
+    h=choice("size","How many feet of gutters?",[["small","Small home",`~${G.small} ft`],["medium","Medium home",`~${G.medium} ft`],["large","Large home",`~${G.large} ft`],["custom","I know the length",""]],"","Measure along the roof edge where gutters go. Approximate is fine.")
+     +numField("dLf","lf","Linear feet of gutters","180")
+     +`<div style="height:6px"></div>`+stepper("downspouts","Downspouts","The pipes that run down the wall");
   } else if(p==="bathroom"){
-    h=choice("scope","What are you looking to do?",[["tubshower","Tub to shower"],["shower","Shower remodel"],["full","Full remodel"],["refresh","Vanity & floor refresh"]])
-     +choice("size","Which bathroom?",[["guest","Guest / hall"],["master","Master"],["half","Half bath"]],"three")
-     +choice("layout","Moving the layout?",[["no","Keep layout"],["yes","Change layout"]])
-     +notes("e.g. want a niche and glass door, floor is cracked");
+    h=LAYOUT_Q()
+     +multi("items","What do you want done?",[["full","Full gut & remodel","Everything new, down to the studs",true],["walkin","Tub to walk-in shower","Conversion"],["glass","Shower glass door",""],["accessories","Bathroom accessories","Towel bars, TP holder, etc.",true]],"Pick all that apply.")
+     +notes("e.g. want a niche and bench, floor tile is cracked, double vanity","Describe your project");
   } else if(p==="kitchen"){
-    h=choice("scope","What are you looking to do?",[["cabcounter","Cabinets & counters"],["full","Full remodel"],["counter","Counters only"],["refresh","Refacing / refresh"]])
-     +choice("size","Kitchen size",[["small","Small"],["medium","Medium"],["large","Large"]],"three")
-     +choice("layout","Moving the layout?",[["no","Keep layout"],["yes","Change layout / island"]])
-     +notes("e.g. want an island, quartz counters, new backsplash");
+    h=LAYOUT_Q()
+     +multi("items","What do you want done?",[["complete","Complete kitchen remodel","Wall & base cabinets, countertops and backsplash",true],["cabinets","Cabinets only",""],["counters","Countertops only",""],["backsplash","Backsplash only","",true]],"Pick a complete remodel, or just the parts you want.")
+     +choice("island","Island",[["new","Add an island"],["remodel","Remodel my island"],["none","No island work","",]],"three")
+     +notes("e.g. quartz counters, soft-close cabinets, open up the wall to the living room","Describe your project");
   }
   $("#details").innerHTML=h; $("#detErr").textContent="";
-  $$("[data-inc]").forEach(b=>b.onclick=()=>{const k=b.dataset.inc;S.d[k]=Math.min(30,(S.d[k]||0)+1);$("#o_"+k).textContent=S.d[k]});
-  $$("[data-dec]").forEach(b=>b.onclick=()=>{const k=b.dataset.dec;S.d[k]=Math.max(0,(S.d[k]||0)-1);$("#o_"+k).textContent=S.d[k]});
-  $$("#details .opt").forEach(b=>b.onclick=()=>{
+  $$("[data-inc]").forEach(b=>b.onclick=()=>{const k=b.dataset.inc;S.d[k]=Math.min(30,(S.d[k]||0)+1);$("#o_"+k).textContent=S.d[k];if(k==="slider")renderPanels()});
+  $$("[data-dec]").forEach(b=>b.onclick=()=>{const k=b.dataset.dec;S.d[k]=Math.max(0,(S.d[k]||0)-1);$("#o_"+k).textContent=S.d[k];if(k==="slider")renderPanels()});
+  $$("#details .opt[data-k]").forEach(b=>b.onclick=()=>{
     S.d[b.dataset.k]=b.dataset.v;
     $$(`#details .opt[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));
-    if(b.dataset.k==="size"&&$("#sqftWrap"))$("#sqftWrap").style.display=b.dataset.v==="custom"?"block":"none";
+    if(b.dataset.k==="size")$$('[id$="Wrap"]').forEach(w=>w.style.display=b.dataset.v==="custom"?"block":"none");
   });
+  $$("#details .opt[data-mk]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.mk,v=b.dataset.v;let sel=S.d[k]||[];
+    sel=sel.includes(v)?sel.filter(x=>x!==v):[...sel,v];
+    if(p==="kitchen"){ // a complete remodel already includes cabinets, counters and backsplash
+      if(v==="complete"&&sel.includes("complete"))sel=["complete"];
+      else if(v!=="complete")sel=sel.filter(x=>x!=="complete");
+    }
+    S.d[k]=sel;$$(`#details .opt[data-mk="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",sel.includes(x.dataset.v)));
+  });
+  renderPanels();
 }
 
 function readDetails(){
   if($("#dNotes"))S.d.notes=$("#dNotes").value.trim();
-  if($("#dSqft"))S.d.sqft=$("#dSqft").value.replace(/\D/g,"");
+  $$("[data-num]").forEach(i=>S.d[i.dataset.num]=i.value.replace(/\D/g,""));
   const p=S.project,d=S.d;
-  if(p==="windows"&&!(d.std||d.large))return "Add at least one window.";
-  if(p==="windows"&&!d.stories)return "Pick how many stories.";
-  if(p==="doors"&&!["entry","french","slider","garage"].some(k=>d[k]))return "Add at least one door.";
+  if(p==="windoors"){
+    const win=(d.std||0)+(d.large||0),doors=(d.single||0)+(d.double||0)+(d.slider||0);
+    if(!win&&!doors)return "Add at least one window or door.";
+    if(win&&!d.stories)return "Pick how many stories the home is.";
+    if(d.slider&&(d.panels||[]).filter(Boolean).length<d.slider)return "Pick the number of panels for each sliding door.";
+  }
   if(p==="driveway"){
-    if(!d.mat)return "Pick a material.";
+    if(!d.mat)return "Pick concrete or pavers.";
     if(!d.size)return "Pick a size.";
     if(d.size==="custom"&&!(+d.sqft>=100))return "Enter your square feet (100 or more).";
-    if(!d.removal)return "Let us know about the old driveway.";
   }
-  if((p==="bathroom"||p==="kitchen")&&(!d.scope||!d.size||!d.layout))return "Answer each question above.";
+  if(p==="gutters"){
+    if(!d.size)return "Pick how many feet of gutters.";
+    if(d.size==="custom"&&!(+d.lf>=20))return "Enter the linear feet (20 or more).";
+  }
+  if(p==="bathroom"||p==="kitchen"){
+    if(!d.layout)return "Let us know if the layout will change.";
+    if(p==="kitchen"&&!d.island)return "Pick an island option.";
+    if(!(d.items||[]).length&&!(p==="kitchen"&&d.island!=="none"))return "Pick at least one thing you want done.";
+  }
   return "";
 }
 $("#toContact").onclick=()=>{
@@ -616,27 +670,36 @@ $("#toPrice").onclick=()=>{
 
 /* ---------- pricing ---------- */
 const sqftOf=(d,c)=>d.size==="custom"?+d.sqft:+(c.driveway.sizes[d.size]||0);
+const lfOf=(d,c)=>d.size==="custom"?+d.lf:+(c.gutters.sizes[d.size]||0);
 function priceFor(pid,d,c=CFG){
-  let lo=0,hi=0;const lines=[];
-  const add=(label,qty,[a,b])=>{if(!qty)return;lo+=qty*a;hi+=qty*b;lines.push([`${qty} × ${label}`,`${money(qty*a)}–${money(qty*b)}`])};
-  const floor=m=>{lo=Math.max(lo,m);hi=Math.max(hi,m*1.3)};
-  d=d||{};
-  if(pid==="windows"){
-    add("standard window",d.std,c.windows.std);add("large window",d.large,c.windows.large);
-    if(d.stories==="2"&&c.windows.twoStory){const k=1+c.windows.twoStory/100;lo*=k;hi*=k;lines.push(["2+ story install",`+${c.windows.twoStory}%`])}
-    floor(c.windows.min);
-  } else if(pid==="doors"){
-    DOOR_KEYS.forEach(k=>add(LABELS.doors[k].label.toLowerCase(),d[k],c.doors[k]));floor(c.doors.min);
+  let lo=0,hi=0;const lines=[];d=d||{};
+  const add=(label,qty,[a,b])=>{if(!qty)return;lo+=qty*a;hi+=qty*b;lines.push([qty===1&&!/×/.test(label)?label:`${qty} × ${label}`,`${money(qty*a)}–${money(qty*b)}`])};
+  const one=(label,[a,b])=>{lo+=a;hi+=b;lines.push([label,`${money(a)}–${money(b)}`])};
+  const floor=m=>{if(lines.length){lo=Math.max(lo,m);hi=Math.max(hi,m*1.3)}};
+  if(pid==="windoors"){
+    const z=c.windoors;
+    add("standard window",d.std,z.std);add("large window",d.large,z.large);
+    if(d.stories==="2"&&z.twoStory&&(d.std||d.large)){
+      const wl=(d.std||0)*z.std[0]+(d.large||0)*z.large[0],wh=(d.std||0)*z.std[1]+(d.large||0)*z.large[1],k=z.twoStory/100;
+      lo+=wl*k;hi+=wh*k;lines.push(["2+ story install",`+${z.twoStory}%`]);
+    }
+    add("single impact door",d.single,z.single);add("double impact door",d.double,z.double);
+    (d.panels||[]).slice(0,d.slider||0).forEach(n=>{if(n)add(`${n}-panel sliding door`,1,[n*z.panel[0],n*z.panel[1]])});
+    floor(z.min);
   } else if(pid==="driveway"){
     const sq=sqftOf(d,c),m=c.driveway[d.mat];if(!sq||!m)return null;
-    lo=sq*m[0];hi=sq*m[1];lines.push([`${sq.toLocaleString()} sq ft ${LBL[d.mat]}`,`${money(lo)}–${money(hi)}`]);
-    if(d.removal==="yes"){const a=sq*c.driveway.removal[0],b=sq*c.driveway.removal[1];lo+=a;hi+=b;lines.push(["Tear-out & haul away",`${money(a)}–${money(b)}`])}
-    floor(c.driveway.min);
-  } else if(pid==="bathroom"||pid==="kitchen"){
-    const z=c[pid],base=z.scope[d.scope];if(!base||!d.size)return null;
-    const k=(z.size[d.size]||100)/100;lo=base[0]*k;hi=base[1]*k;
-    lines.push([pid==="kitchen"?`${cap(LBL[d.size])} kitchen, ${LBL[d.scope]}`:`${cap(LBL[d.size])}, ${LBL[d.scope]}`,`${money(lo)}–${money(hi)}`]);
-    if(d.layout==="yes"){lo+=z.layout[0];hi+=z.layout[1];lines.push([pid==="kitchen"?"Layout change / island":"Layout change",`${money(z.layout[0])}–${money(z.layout[1])}`])}
+    one(`${sq.toLocaleString()} sq ft ${LBL[d.mat]}`,[sq*m[0],sq*m[1]]);floor(c.driveway.min);
+  } else if(pid==="gutters"){
+    const lf=lfOf(d,c);if(!lf)return null;
+    one(`${lf.toLocaleString()} ft of gutters`,[lf*c.gutters.lf[0],lf*c.gutters.lf[1]]);
+    add("downspout",d.downspouts,c.gutters.downspout);floor(c.gutters.min);
+  } else if(pid==="bathroom"){
+    const z=c.bathroom;(d.items||[]).forEach(k=>z[k]&&one(cap(LBL[k]),z[k]));
+    if(d.layout==="yes")one("Layout change",z.layout);
+  } else if(pid==="kitchen"){
+    const z=c.kitchen;(d.items||[]).forEach(k=>z[k]&&one(cap(LBL[k]),z[k]));
+    if(d.island==="new")one("New island",z.islandNew);else if(d.island==="remodel")one("Island remodel",z.islandRemodel);
+    if(d.layout==="yes")one("Layout change",z.layout);
   } else return null;
   if(!lines.length)return null;
   return {lo:r100(lo),hi:r100(hi),lines};
@@ -645,20 +708,29 @@ function calc(){
   const r=proj().lane==="instant"?priceFor(S.project,S.d):null;
   return r?{lane:"instant",...r,summary:summary()}:{lane:"review",summary:summary()};
 }
-const LBL={tubshower:"tub to shower",shower:"shower remodel",full:"full remodel",refresh:"refresh",cabcounter:"cabinets & counters",counter:"counters only",guest:"guest bath",master:"master bath",half:"half bath",small:"small",medium:"medium",large:"large",pavers:"pavers",concrete:"concrete",stamped:"stamped concrete"};
 function summary(){
-  const p=S.project,d=S.d;
-  if(p==="windows")return [d.std?`${d.std} standard`:"",d.large?`${d.large} large`:""].filter(Boolean).join(" + ")+` windows, ${d.stories==="2"?"2+":"1"}-story home`;
-  if(p==="doors")return DOOR_KEYS.filter(k=>d[k]).map(k=>`${d[k]} ${LABELS.doors[k].label.toLowerCase()}`).join(", ");
-  if(p==="driveway"){const sq=sqftOf(d,CFG);return `${sq.toLocaleString()} sq ft ${LBL[d.mat]} driveway${d.removal==="yes"?", remove old":""}`}
-  if(p==="bathroom")return `${cap(LBL[d.size])}, ${LBL[d.scope]}${d.layout==="yes"?", layout change":""}`;
-  if(p==="kitchen")return `${cap(LBL[d.size])} kitchen, ${LBL[d.scope]}${d.layout==="yes"?", layout change":""}`;
+  const p=S.project,d=S.d,pl=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+  if(p==="windoors"){
+    const parts=[];
+    const win=[d.std?`${d.std} standard`:"",d.large?`${d.large} large`:""].filter(Boolean).join(" + ");
+    if(win)parts.push(`${win} window${(d.std||0)+(d.large||0)>1?"s":""} (${d.stories==="2"?"2+ story":"1 story"})`);
+    if(d.single)parts.push(pl(d.single,"single door"));
+    if(d.double)parts.push(pl(d.double,"double door"));
+    if(d.slider)parts.push(`${pl(d.slider,"slider")} (${(d.panels||[]).slice(0,d.slider).map(n=>n===5?"5+":n).join(", ")} panels)`);
+    return parts.join(", ");
+  }
+  if(p==="driveway")return `${sqftOf(d,CFG).toLocaleString()} sq ft ${LBL[d.mat]} driveway${d.size==="custom"?"":" (approx.)"}`;
+  if(p==="gutters")return `${lfOf(d,CFG).toLocaleString()} ft of gutters${d.size==="custom"?"":" (approx.)"}, ${pl(d.downspouts||0,"downspout")}`;
+  const items=(d.items||[]).map(k=>LBL[k]);
+  if(p==="kitchen"&&d.island&&d.island!=="none")items.push(LBL[d.island]);
+  if(d.layout==="yes")items.push("layout change");
+  return cap(items.join(", "));
 }
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* ---------- discount code ---------- */
 function makeCode(){
-  const pre={windows:"WIN",doors:"DOR",driveway:"DRV",bathroom:"BATH",kitchen:"KIT"}[S.project];
+  const pre={windoors:"WD",driveway:"DRV",gutters:"GUT",bathroom:"BATH",kitchen:"KIT"}[S.project]||"JNM";
   S.code=`JNM-${pre}-${Math.floor(1000+Math.random()*9000)}`;
   S.expires=Date.now()+CLAIM_HOURS*3600e3;
   store("last",{code:S.code,expires:S.expires,project:S.project});
@@ -707,7 +779,7 @@ function countUp(lo,hi){
 function smsBody(){
   const q=S.quote,c=S.contact;
   const est=q.lane==="instant"?`Estimate: ${money(q.lo)} – ${money(q.hi)}`:`Status: sent for review (24–48 hrs)`;
-  return `Hi Joseph! I just ${q.lane==="instant"?"got my quote":"submitted my project"} on the JNM Photo Quote app.\n`+
+  return `Hi JNM Renovation & Construction! I just ${q.lane==="instant"?"got my quote":"submitted my project"} on the JNM Photo Quote app.\n`+
     `Project: ${proj().name} (${q.summary})\n${est}\n`+
     `Discount code: ${S.code} (${DISCOUNT_PCT}% off)\n`+
     `I'd like to book an appointment to claim it.\n`+
@@ -868,7 +940,8 @@ function route(){
   const owner=location.hash==="#owner";
   document.body.classList.toggle("is-owner",owner);
   if(owner){closeClaim();$("#hdrSub").textContent="Owner";O.session?showDash():showLogin();window.scrollTo(0,0)}
-  else{$("#hdrSub").textContent="Photo Quote";$("#hdrNum").textContent=DISCOUNT_PCT+"% off";clearInterval(O.timer)}
+  else{$("#hdrSub").textContent="Photo Quote";clearInterval(O.timer)}
+  $("#hdrNum").hidden=!owner;
 }
 function showLogin(){$("#ownerLogin").hidden=false;$("#ownerDash").hidden=true;$("#hdrNum").textContent="Leads"}
 function showDash(){
@@ -1027,9 +1100,8 @@ async function loadCfg(){
     const r=await fetch(`${SUPABASE_URL}/rest/v1/photo_quote_settings?id=eq.1&select=data,updated_at`,{headers:anonH()});
     const j=await r.json();
     if(Array.isArray(j)&&j[0]){
-      CFG_SAVED_AT=j[0].updated_at;store("cfg",j[0].data);applyCfg(deepMerge(DEFAULTS,j[0].data));
+      CFG_SAVED_AT=j[0].updated_at;store("cfg",j[0].data);applyCfg(deepMerge(DEFAULTS,migrate(j[0].data)));
       if(S.step===0)renderProjects();
-      if(!document.body.classList.contains("is-owner"))$("#hdrNum").textContent=DISCOUNT_PCT+"% off";
     }
   }catch(e){}
 }
@@ -1038,57 +1110,57 @@ const SET_UI=[
     ["general.discount","What discount do you offer in the claim popup?","pct","Shown as “Claim X% off” after they see their price."],
     ["general.claimHours","How many hours do they have to claim it?","hrs","72 hours = 3 days. The countdown in the popup uses this."],
     ["general.smsTo","What number should claim texts go to?","tel","The homeowner's pre-filled text opens addressed to this number."]]},
-  {sec:"windows",title:"Impact windows",toggle:"enabled.windows",
-    intro:"Your installed price per window, including product, labor, removal, permit and finish work. Low is an easy job, high is a hard one.",
+  {sec:"windoors",title:"Impact windows & doors",toggle:"enabled.windoors",
+    intro:"Installed prices, including product, labor, removal, permit and finish work. Low is an easy job, high is a hard one.",
     fields:[
-      ["windows.std","Standard window (up to about 4 ft wide)","range"],
-      ["windows.large","Large or picture window (over 4 ft wide)","range"],
-      ["windows.twoStory","Extra charge for 2+ story homes","pct","Added on top of the window total."],
-      ["windows.min","Smallest window job you'll take","money","A quote never shows less than this."]],
-    ex:{d:{std:6,large:2,stories:"1"},label:"6 standard + 2 large, 1-story"}},
-  {sec:"doors",title:"Impact doors",toggle:"enabled.doors",
-    intro:"Installed price per door, including removal and finish work.",
-    fields:[
-      ["doors.entry","Front entry door (single)","range"],
-      ["doors.french","French or double door (the pair)","range"],
-      ["doors.slider","Sliding glass door (each, 2–3 panels)","range"],
-      ["doors.garage","Impact garage door","range"],
-      ["doors.min","Smallest door job you'll take","money"]],
-    ex:{d:{entry:1,slider:1},label:"1 front door + 1 slider"}},
+      ["windoors.std","Standard window (up to about 4 ft wide)","range"],
+      ["windoors.large","Large or picture window (over 4 ft wide)","range"],
+      ["windoors.twoStory","Extra on windows for 2+ story homes","pct","Added on top of the window total."],
+      ["windoors.single","Single impact door","range"],
+      ["windoors.double","Double impact door (French or pair)","range"],
+      ["windoors.panel","Sliding glass door, price per panel","range","A 3-panel slider is priced at 3 × this."],
+      ["windoors.min","Smallest windows & doors job you'll take","money","A quote never shows less than this."]],
+    ex:{d:{std:6,large:2,stories:"1",single:1,slider:1,panels:[3]},label:"6 standard + 2 large windows, 1 single door, one 3-panel slider"}},
   {sec:"driveway",title:"Driveways",toggle:"enabled.driveway",
-    intro:"Installed price per square foot, including base prep. Homeowners pick a size, so tell the app how big you assume each size is.",
+    intro:"Installed price per square foot, including tear-out and base prep. Homeowners can pick a size, so tell the app how big you assume each size is.",
     fields:[
-      ["driveway.pavers","Pavers","sqft"],
       ["driveway.concrete","Concrete","sqft"],
-      ["driveway.stamped","Stamped concrete","sqft"],
-      ["driveway.removal","Tearing out and hauling away the old driveway","sqft"],
+      ["driveway.pavers","Pavers","sqft"],
       ["driveway.min","Smallest driveway job you'll take","money"],
       ["driveway.sizes.one","How many sq ft is a typical 1-car driveway?","ft"],
       ["driveway.sizes.two","How many sq ft is a typical 2-car driveway?","ft"],
       ["driveway.sizes.large","How many sq ft is a large driveway?","ft"]],
-    ex:{d:{mat:"pavers",size:"two",removal:"yes"},label:"2-car pavers with tear-out"}},
-  {sec:"bathroom",title:"Bathrooms",toggle:"enabled.bathroom",instant:"bathroom.instant",
-    intro:"Prices for a guest/hall bath. Half and master baths adjust from there. With instant pricing off, these pre-fill the price on your 24–48 hr leads. Turn it on to show homeowners a range right away.",
+    ex:{d:{mat:"pavers",size:"two"},label:"2-car pavers driveway"}},
+  {sec:"gutters",title:"Gutters",toggle:"enabled.gutters",
+    intro:"Installed prices. Homeowners can enter their length or pick a home size, so tell the app how many feet you assume for each.",
     fields:[
-      ["bathroom.scope.tubshower","Tub to shower conversion","range"],
-      ["bathroom.scope.shower","Shower remodel (keep the shower)","range"],
-      ["bathroom.scope.full","Full bathroom remodel","range"],
-      ["bathroom.scope.refresh","Vanity & floor refresh","range"],
-      ["bathroom.size.half","A half bath costs what % of a guest bath?","pct","e.g. 70 means 30% less."],
-      ["bathroom.size.master","A master bath costs what % of a guest bath?","pct","e.g. 130 means 30% more."],
-      ["bathroom.layout","Extra if they move the layout (plumbing moves)","range"]],
-    ex:{d:{scope:"tubshower",size:"master",layout:"no"},label:"Master bath, tub to shower"}},
-  {sec:"kitchen",title:"Kitchens",toggle:"enabled.kitchen",instant:"kitchen.instant",
-    intro:"Prices for a medium kitchen. Small and large adjust from there. With instant pricing off, these pre-fill the price on your 24–48 hr leads.",
+      ["gutters.lf","Gutters, price per linear foot","lf"],
+      ["gutters.downspout","Each downspout","range"],
+      ["gutters.min","Smallest gutter job you'll take","money"],
+      ["gutters.sizes.small","How many feet of gutter on a small home?","lft"],
+      ["gutters.sizes.medium","How many feet of gutter on a medium home?","lft"],
+      ["gutters.sizes.large","How many feet of gutter on a large home?","lft"]],
+    ex:{d:{size:"medium",downspouts:4},label:"Medium home with 4 downspouts"}},
+  {sec:"bathroom",title:"Bathrooms",toggle:"enabled.bathroom",
+    intro:"Bathrooms always come to you for review, and homeowners don't see these numbers. They pre-fill a suggested price on the lead so you can adjust it after seeing the photos and send it fast. Options add together.",
     fields:[
-      ["kitchen.scope.cabcounter","New cabinets & countertops","range"],
-      ["kitchen.scope.full","Full kitchen remodel","range"],
-      ["kitchen.scope.counter","Countertops only","range"],
-      ["kitchen.scope.refresh","Cabinet refacing / refresh","range"],
-      ["kitchen.size.small","A small kitchen costs what % of a medium one?","pct"],
-      ["kitchen.size.large","A large kitchen costs what % of a medium one?","pct"],
-      ["kitchen.layout","Extra if they change the layout or add an island","range"]],
-    ex:{d:{scope:"full",size:"medium",layout:"yes"},label:"Medium full remodel with layout change"}}
+      ["bathroom.full","Full gut & remodel","range"],
+      ["bathroom.walkin","Tub to walk-in shower conversion","range"],
+      ["bathroom.glass","Shower glass door","range"],
+      ["bathroom.accessories","Bathroom accessories (towel bars, TP holder, etc.)","range"],
+      ["bathroom.layout","Extra if the layout changes (walls torn down or added)","range"]],
+    ex:{d:{layout:"no",items:["walkin","glass","accessories"]},label:"Walk-in conversion + glass door + accessories"}},
+  {sec:"kitchen",title:"Kitchens",toggle:"enabled.kitchen",
+    intro:"Kitchens always come to you for review, and homeowners don't see these numbers. They pre-fill a suggested price on the lead. Options add together.",
+    fields:[
+      ["kitchen.complete","Complete kitchen remodel (wall & base cabinets, countertops, backsplash)","range"],
+      ["kitchen.cabinets","Cabinets only","range"],
+      ["kitchen.counters","Countertops only","range"],
+      ["kitchen.backsplash","Backsplash only","range"],
+      ["kitchen.islandNew","Adding a new island","range"],
+      ["kitchen.islandRemodel","Remodeling an existing island","range"],
+      ["kitchen.layout","Extra if the layout changes (walls torn down or added)","range"]],
+    ex:{d:{layout:"no",items:["complete"],island:"new"},label:"Complete remodel + new island"}}
 ];
 const getP=(o,path)=>path.split(".").reduce((a,k)=>a&&a[k],o);
 function setP(o,path,v){const ks=path.split(".");let a=o;ks.slice(0,-1).forEach(k=>a=a[k]);a[ks[ks.length-1]]=v}
@@ -1099,11 +1171,12 @@ function openPrices(){
   const u=(pre,suf,sm,path,i,val)=>`<label class="unit ${sm?"lh":""}" data-pre="${pre}" data-suf="${suf}">${sm?`<small>${sm}</small>`:""}<input class="in" inputmode="decimal" data-path="${path}"${i!=null?` data-i="${i}"`:""} value="${esc(val)}" aria-label="${sm||"value"}"></label>`;
   const field=([path,label,type,hint])=>{
     const v=getP(O.draft,path);let inp;
-    if(type==="range"||type==="sqft"){const suf=type==="sqft"?"/sq ft":"";inp=`<div class="pf-in">${u("$",suf,"Low",path,0,v[0])}${u("$",suf,"High",path,1,v[1])}</div>`}
+    if(type==="range"||type==="sqft"||type==="lf"){const suf=type==="sqft"?"/sq ft":type==="lf"?"/ft":"";inp=`<div class="pf-in">${u("$",suf,"Low",path,0,v[0])}${u("$",suf,"High",path,1,v[1])}</div>`}
     else if(type==="money")inp=`<div class="pf-in one">${u("$","","",path,null,v)}</div>`;
     else if(type==="pct")inp=`<div class="pf-in one">${u("","%","",path,null,v)}</div>`;
     else if(type==="hrs")inp=`<div class="pf-in one">${u("","hrs","",path,null,v)}</div>`;
     else if(type==="ft")inp=`<div class="pf-in one">${u("","sq ft","",path,null,v)}</div>`;
+    else if(type==="lft")inp=`<div class="pf-in one">${u("","ft","",path,null,v)}</div>`;
     else inp=`<div class="pf-in one"><input class="in" type="tel" data-path="${path}" data-type="tel" value="${esc(v)}"></div>`;
     return `<div class="pf"><span class="l">${label}</span>${hint?`<span class="h">${hint}</span>`:""}${inp}</div>`;
   };
@@ -1149,7 +1222,7 @@ function checkPrices(){
   SET_UI.forEach(g=>g.fields.forEach(([path,label,type])=>{
     const v=getP(O.draft,path);
     const mark=()=>{$$(`#oPrices [data-path="${path}"]`).forEach(i=>i.classList.add("bad"));bad=bad||label};
-    if(type==="range"||type==="sqft"){if(!(v[0]>0&&v[1]>=v[0]))mark()}
+    if(type==="range"||type==="sqft"||type==="lf"){if(!(v[0]>0&&v[1]>=v[0]))mark()}
     else if(type==="tel"){if(String(v).replace(/\D/g,"").length<10)mark()}
     else if(type==="pct"&&path.includes("size")){if(!(v>=10&&v<=400))mark()}
     else if(!(v>=0))mark();
