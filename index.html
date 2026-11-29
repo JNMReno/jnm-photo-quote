@@ -227,6 +227,13 @@ body.is-owner .owner-link{display:none}
 .sugg{font-size:13px;color:var(--muted);margin:-2px 0 8px}
 .offer{margin-top:16px;padding:12px 14px 12px 16px;font-size:15.5px;color:var(--text);background:linear-gradient(100deg,rgba(14,181,211,.16),rgba(42,107,220,.10));border-left:3px solid var(--cyan);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
 .offer b{font-family:var(--sans);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.danger{background:linear-gradient(115deg,#f07171,#c94848);filter:drop-shadow(0 6px 16px rgba(240,113,113,.25))}
+.manage{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.manage .btn{margin:0;padding:12px 8px;font-size:15px}
+.manage .btn.del{color:var(--bad)}
+.confirm{margin-top:14px;padding:14px;border-left:3px solid var(--bad);background:rgba(240,113,113,.08)}
+.confirm p{margin:0 0 12px;font-size:15px}
+.edit-grid .field{margin-bottom:10px}
 footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
 footer a{color:var(--cyan);text-decoration:none;font-weight:600}
 </style>
@@ -709,7 +716,7 @@ function calc(){
   return r?{lane:"instant",...r,summary:summary()}:{lane:"review",summary:summary()};
 }
 function summary(){
-  const p=S.project,d=S.d,pl=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+  const p=S.project,d=S.d,pl=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
   if(p==="windoors"){
     const parts=[];
     const win=[d.std?`${d.std} standard`:"",d.large?`${d.large} large`:""].filter(Boolean).join(" + ");
@@ -947,7 +954,7 @@ function showLogin(){$("#ownerLogin").hidden=false;$("#ownerDash").hidden=true;$
 function showDash(){
   $("#ownerLogin").hidden=true;$("#ownerDash").hidden=false;$("#oWho").textContent=O.session.email||"";
   loadLeads();clearInterval(O.timer);
-  O.timer=setInterval(()=>{if(document.visibilityState==="visible"&&O.view!=="prices"&&!document.activeElement.matches("textarea,input"))loadLeads(true)},60000);
+  O.timer=setInterval(()=>{if(document.visibilityState==="visible"&&O.view!=="prices"&&!O.editing&&!O.confirmDel&&!document.activeElement.matches("textarea,input"))loadLeads(true)},60000);
 }
 $("#loginForm").onsubmit=async e=>{
   e.preventDefault();$("#loginErr").textContent="";
@@ -991,7 +998,7 @@ function renderDash(){
   let list=O.tab==="All"?L:L.filter(l=>l.status===O.tab);
   if(O.q)list=list.filter(l=>[l.stage==="started"?"didn't finish":"",l.name,l.phone,digits(l.phone),l.city,l.zip,l.discount_code,l.project,l.address].join(" ").toLowerCase().includes(O.q));
   $("#oList").innerHTML=list.length?list.map(leadCard).join(""):`<div class="empty">${L.length?"No leads here.":"No leads yet. They'll show up here as soon as someone gets a quote."}</div>`;
-  $$(".lead-h").forEach(b=>b.onclick=()=>{const id=b.closest(".lead").dataset.id;O.open=O.open===id?null:id;renderDash();if(O.open)loadPhotos(O.open)});
+  $$(".lead-h").forEach(b=>b.onclick=()=>{const id=b.closest(".lead").dataset.id;O.open=O.open===id?null:id;O.editing=O.confirmDel=null;renderDash();if(O.open)loadPhotos(O.open)});
   bindCard();
 }
 function priceTxt(l){
@@ -1058,6 +1065,25 @@ function leadBody(l){
     <a class="btn" data-sendprice href="#">Save &amp; text price</a>
     <div class="sub-h">Your notes</div>
     <textarea class="in" data-onotes rows="3" placeholder="Follow-up notes, appointment time…">${esc(l.owner_notes||"")}</textarea>
+    ${O.editing===l.id?editForm(l):""}
+    ${O.confirmDel===l.id?`<div class="confirm"><p>Delete <b>${esc(l.name)}</b>'s lead${l.photo_count?" and their photos":""}? This can't be undone.</p>
+      <div class="manage" style="margin:0;padding:0;border:0"><button class="btn ghost sm" data-delno>Keep it</button><button class="btn danger sm" data-delyes>Delete for good</button></div></div>`
+    :O.editing===l.id?"":`<div class="manage"><button class="btn ghost sm" data-edit>Edit info</button><button class="btn ghost sm del" data-del>Delete lead</button></div>`}
+  </div>`;
+}
+function editForm(l){
+  const f=(k,label,v,attrs="")=>`<div class="field"><label class="l" for="e_${k}">${label}</label><input class="in" id="e_${k}" data-e="${k}" value="${esc(v||"")}" ${attrs}></div>`;
+  return `<div class="sub-h" id="editTop">Edit info</div><div class="edit-grid">
+    ${f("name","Name",l.name,'autocomplete="off"')}
+    ${f("phone","Phone",l.phone,'type="tel" inputmode="tel"')}
+    <div class="field"><label class="l" for="e_project">Project</label><select class="in" id="e_project" data-e="project">${
+      [...new Set([...PROJECTS.map(p=>p.name),l.project])].map(n=>`<option ${n===l.project?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+    ${f("address","Street address",l.address)}
+    <div class="row2">${f("city","City",l.city)}${f("zip","ZIP",l.zip,'inputmode="numeric" maxlength="5"')}</div>
+    <div class="field"><label class="l" for="e_scope">Scope</label><textarea class="in" id="e_scope" data-e="scope" rows="2">${esc(l.scope||"")}</textarea></div>
+    <div class="field"><label class="l" for="e_notes">Their notes</label><textarea class="in" id="e_notes" data-e="notes" rows="3">${esc(l.notes||"")}</textarea></div>
+    <div class="err-msg" id="editErr"></div>
+    <div class="manage" style="margin-top:6px"><button class="btn ghost sm" data-editno>Cancel</button><button class="btn sm" data-editsave>Save changes</button></div>
   </div>`;
 }
 function priceSms(l,lo,hi){
@@ -1081,6 +1107,36 @@ function bindCard(){
   };
   const on=card.querySelector("[data-onotes]");
   on.onchange=()=>{patchLead(id,{owner_notes:on.value.trim()||null});toast("Notes saved")};
+  const q=sel=>card.querySelector(sel);
+  if(q("[data-edit]"))q("[data-edit]").onclick=()=>{O.editing=id;O.confirmDel=null;renderDash();const t=$("#editTop");if(t)t.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"})};
+  if(q("[data-del]"))q("[data-del]").onclick=()=>{O.confirmDel=id;O.editing=null;renderDash()};
+  if(q("[data-delno]"))q("[data-delno]").onclick=()=>{O.confirmDel=null;renderDash()};
+  if(q("[data-delyes]"))q("[data-delyes]").onclick=()=>deleteLead(l);
+  if(q("[data-editno]"))q("[data-editno]").onclick=()=>{O.editing=null;renderDash()};
+  if(q("[data-editsave]"))q("[data-editsave]").onclick=async()=>{
+    const v={};card.querySelectorAll("[data-e]").forEach(i=>v[i.dataset.e]=i.value.trim().replace(/^\s+|\s+$/g,""));
+    let e="";
+    if(v.name.length<2)e="Enter a name.";
+    else if(digits(v.phone).length!==10)e="Enter a 10-digit phone number.";
+    else if(v.zip&&!/^\d{5}$/.test(v.zip))e="ZIP should be 5 digits.";
+    if(e){card.querySelector("#editErr").textContent=e;return}
+    const d=digits(v.phone);v.phone=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+    const f={name:v.name,phone:v.phone,project:v.project,address:v.address||null,city:v.city||null,zip:v.zip||null,scope:v.scope||null,notes:v.notes||null};
+    const btn=card.querySelector("[data-editsave]");btn.disabled=true;
+    await patchLead(id,f);O.editing=null;toast("Lead updated");renderDash();
+  };
+}
+async function deleteLead(l){
+  const btn=$("[data-delyes]");if(btn)btn.disabled=true;
+  try{
+    await sb(`/rest/v1/photo_quote_leads?id=eq.${l.id}`,{method:"DELETE",headers:{Prefer:"return=minimal"}});
+    if(l.photo_count){ // remove their photos too
+      const prefixes=Array.from({length:l.photo_count},(_,i)=>`${l.id}/photo-${i+1}.jpg`);
+      sb("/storage/v1/object/quote-photos",{method:"DELETE",body:JSON.stringify({prefixes})}).catch(()=>{});
+    }
+    O.leads=O.leads.filter(x=>x.id!==l.id);delete O.photos[l.id];
+    O.open=O.confirmDel=null;toast("Lead deleted");renderDash();
+  }catch(e){if(e.message!=="auth"){toast("Couldn't delete. Try again.");if(btn)btn.disabled=false}}
 }
 async function loadPhotos(id){
   const l=O.leads.find(x=>x.id===id);if(!l||!l.photo_count||O.photos[id])return;
