@@ -253,8 +253,8 @@ footer a{color:var(--cyan);text-decoration:none;font-weight:600}
 <main class="wrap">
 
   <div class="hero" id="hero">
-    <h1>Snap a photo.<br><em>Get your price.</em></h1>
-    <p>Takes about a minute. Windows, doors and driveways are priced on the spot. Bathrooms and kitchens get a price from our team within 24–48 hours.</p>
+    <h1 id="heroH">Snap a photo.<br><em>Get your price.</em></h1>
+    <p>Takes about a minute. Windows, doors and driveways are priced on the spot. Bathrooms and kitchens get a price from our team within 24 hours.</p>
   </div>
 
   <div class="offer" id="offer">Claim <b id="offerPct">10% off</b> when you submit your free quote request right now.</div>
@@ -466,7 +466,9 @@ function applyCfg(c){
   const on=PROJECTS.filter(p=>c.enabled[p.id]),inst=on.filter(p=>p.lane==="instant").map(p=>PL[p.id]),rev=on.filter(p=>p.lane==="review").map(p=>PL[p.id]);
   const list=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0]||"";
   const hp=document.querySelector("#hero p");
-  if(hp)hp.textContent="Takes about a minute."+(inst.length?` ${cap(list(inst))} are priced on the spot.`:"")+(rev.length?` ${cap(list(rev))} get a price from our team within 24–48 hours.`:"");
+  if(hp&&typeof S!=="undefined"&&S.focus&&c.enabled[S.focus]){const fp=PROJECTS.find(p=>p.id===S.focus);
+    hp.textContent=fp.lane==="instant"?"Takes about a minute. Answer a few quick questions and see your price on the spot.":"Takes about a minute. Our team reviews your photos and texts you a real price within 24 hours.";return}
+  if(hp)hp.textContent="Takes about a minute."+(inst.length?` ${cap(list(inst))} are priced on the spot.`:"")+(rev.length?` ${cap(list(rev))} get a price from our team within 24 hours.`:"");
 }
 
 /* ============================================================ */
@@ -501,7 +503,7 @@ function renderProjects(){
   $("#projOpts").innerHTML = on.map((p,i)=>`
     <button class="opt ${i===on.length-1&&on.length%2?'wide':''}" data-p="${p.id}" aria-pressed="${S.project===p.id}">
       <b>${p.name}</b>
-      <span class="lane ${p.lane==='review'?'rev':''}">${p.lane==='instant'?'Instant price':'24–48 hrs'}</span>
+      <span class="lane ${p.lane==='review'?'rev':''}">${p.lane==='instant'?'Instant price':'Price in 24 hrs'}</span>
     </button>`).join("");
   $$("#projOpts .opt").forEach(b=>b.onclick=()=>{
     if(S.project!==b.dataset.p){S.project=b.dataset.p;S.d={}}
@@ -771,7 +773,7 @@ function renderResult(){
           <li><span>Scope</span><span>${S.quote.summary}</span></li>
           <li><span>Photos</span><span>${S.photos.length?S.photos.length+" received":"None yet"}</span></li>
         </ul>${S.photos.length?"":`<div class="need" style="margin-top:12px">Photos help us price it faster. You can send them in the text when you claim your discount.</div>`}
-        <div class="need ok" style="margin-top:12px">Our team is reviewing your ${proj().name.toLowerCase()} now. Your price range will be texted to ${S.contact.phone} within 24–48 hours.</div>
+        <div class="need ok" style="margin-top:12px">Our team is reviewing your ${proj().name.toLowerCase()} now. Your price range will be texted to ${S.contact.phone} within 24 hours.</div>
       </div>`;
   }
 }
@@ -785,7 +787,7 @@ function countUp(lo,hi){
 /* ---------- claim popup ---------- */
 function smsBody(){
   const q=S.quote,c=S.contact;
-  const est=q.lane==="instant"?`Estimate: ${money(q.lo)} – ${money(q.hi)}`:`Status: sent for review (24–48 hrs)`;
+  const est=q.lane==="instant"?`Estimate: ${money(q.lo)} – ${money(q.hi)}`:`Status: sent for review (price within 24 hrs)`;
   return `Hi JNM Renovation & Construction! I just ${q.lane==="instant"?"got my quote":"submitted my project"} on the JNM Photo Quote app.\n`+
     `Project: ${proj().name} (${q.summary})\n${est}\n`+
     `Discount code: ${S.code} (${DISCOUNT_PCT}% off)\n`+
@@ -880,7 +882,7 @@ async function completeLead(){
     scope:q.summary,est_low:q.lo??null,est_high:q.hi??null,details:S.d,notes:S.d.notes||null,
     photo_count:S.photos.length,discount_code:S.code,code_expires:new Date(S.expires).toISOString()};
   formspree({_subject:`Quote finished: ${c.name}, ${p.project} (${c.city})`,name:c.name,phone:c.phone,project:p.project,
-    scope:p.scope,estimate:p.est_low?`${money(p.est_low)} – ${money(p.est_high)}`:"Needs your price (promised in 24–48 hrs)",
+    scope:p.scope,estimate:p.est_low?`${money(p.est_low)} – ${money(p.est_high)}`:"Needs your price (promised within 24 hrs)",
     address:`${c.addr}, ${c.city} ${c.zip}`,discount_code:p.discount_code,photos:p.photo_count,notes:p.notes||"",source:srcTxt()});
   if(!SUPABASE_URL)return;
   try{
@@ -1044,7 +1046,7 @@ function leadBody(l){
       <li><span>Phone</span><span>${esc(l.phone)}</span></li>
       ${addr?`<li><span>Address</span><span style="text-align:right">${esc(addr)}</span></li>`:""}
       ${l.scope?`<li><span>Scope</span><span style="text-align:right">${esc(l.scope)}</span></li>`:""}
-      ${started?"":`<li><span>${l.lane==="instant"?"App estimate":"Lane"}</span><span>${l.est_low?`${money(l.est_low)}–${money(l.est_high)}`:"24–48 hr review"}</span></li>`}
+      ${started?"":`<li><span>${l.lane==="instant"?"App estimate":"Lane"}</span><span>${l.est_low?`${money(l.est_low)}–${money(l.est_high)}`:"24 hr review"}</span></li>`}
       ${l.discount_code?`<li><span>Discount code</span><span>${esc(l.discount_code)} ${expired?'<span class="tag bad">expired</span>':""}</span></li>`:""}
       <li><span>Submitted</span><span>${new Date(l.created_at).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span></li>
       <li><span>Texted to claim</span><span>${l.claimed_at?new Date(l.claimed_at).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"Not yet"}</span></li>
@@ -1146,6 +1148,18 @@ async function loadPhotos(id){
     O.photos[id]=(res||[]).filter(r=>r.signedURL&&!r.error).map(r=>SUPABASE_URL+"/storage/v1"+r.signedURL);
   }catch(e){O.photos[id]=[]}
   if(O.open===id)renderDash();
+}
+
+/* ---------- ad links: ?p=bathroom opens with that project picked ---------- */
+function preselect(){
+  const q=(new URLSearchParams(location.search).get("p")||"").toLowerCase().trim();
+  const alias={windoors:"windoors",windows:"windoors",doors:"windoors",impact:"windoors",driveway:"driveway",driveways:"driveway",
+    gutters:"gutters",gutter:"gutters",bathroom:"bathroom",bathrooms:"bathroom",bath:"bathroom",kitchen:"kitchen",kitchens:"kitchen"};
+  const id=alias[q];if(!id||!CFG.enabled[id])return;
+  S.project=id;
+  const word={windoors:"windows & doors",driveway:"driveway",gutters:"home",bathroom:"bathroom",kitchen:"kitchen"}[id];
+  $("#heroH").innerHTML=`Snap a photo of your ${word}.<br><em>Get your price.</em>`;
+  S.focus=id; // keeps the intro line about this project only (applyCfg reads it)
 }
 
 /* ---------- price settings ---------- */
@@ -1309,7 +1323,7 @@ $$("#oView button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 window.addEventListener("hashchange",route);
 retryPending();
 
-applyCfg(CFG);renderProjects();renderThumbs();go(0);route();loadCfg();
+applyCfg(CFG);preselect();applyCfg(CFG);renderProjects();renderThumbs();go(0);route();loadCfg();
 </script>
 </body>
 </html>
